@@ -1,0 +1,1277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>HireMeAI | Your AI Career Twin</title>
+
+<!-- Markdown and HTML sanitization -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+    --bg: #080d19;
+    --panel: #101a2d;
+    --blue: #2775ed;
+    --cyan: #54caff;
+    --text: #edf5ff;
+    --muted: #8ca2c1;
+    --border: rgba(113, 163, 226, .16);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+button, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* BACKGROUND */
+
+.background-glow {
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    background: #1260c5;
+    filter: blur(180px);
+    opacity: .16;
+    top: -200px;
+    left: 25%;
+    pointer-events: none;
+}
+
+.glow-two {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: #00a9d8;
+    filter: blur(160px);
+    opacity: .10;
+    bottom: -150px;
+    right: -100px;
+    pointer-events: none;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 78px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 2;
+    background: rgba(8, 13, 25, .85);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #2378f5, #42c5ee);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    box-shadow: 0 0 22px #2378f550;
+}
+
+.logo span {
+    color: var(--cyan);
+}
+
+.nav-right {
+    color: var(--muted);
+    font-size: 13px;
+    display: flex;
+    gap: 9px;
+    align-items: center;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #31db9b;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #31db9b;
+}
+
+/* LANDING PAGE */
+
+#landing {
+    min-height: calc(100vh - 78px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.hero {
+    max-width: 850px;
+    animation: fadeUp .8s ease;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 17px;
+    border: 1px solid #3284ef55;
+    background: #1765bb1c;
+    border-radius: 30px;
+    color: #73c5ff;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 7vw, 75px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #5a9aff, #52dcf5);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 590px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.start-button {
+    margin-top: 40px;
+    padding: 17px 29px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(110deg, #1764df, #249ce8);
+    font-weight: 700;
+    font-size: 16px;
+    display: inline-flex;
+    gap: 13px;
+    align-items: center;
+    box-shadow: 0 8px 35px #1764df50;
+    transition: .3s;
+}
+
+.start-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 45px #248cff70;
+}
+
+.arrow {
+    font-size: 20px;
+    transition: transform .3s;
+}
+
+.start-button:hover .arrow {
+    transform: translateX(5px);
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.feature {
+    color: #a7bbd6;
+    font-size: 13px;
+}
+
+.feature span {
+    color: var(--cyan);
+    margin-right: 7px;
+}
+
+.hero-footer {
+    margin-top: 55px;
+    color: #647b9e;
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+/* CHAT PAGE */
+
+#chatPage {
+    display: none;
+    min-height: calc(100vh - 78px);
+    padding: 35px 15px;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp .5s ease;
+}
+
+.chat-container {
+    max-width: 1000px;
+    height: min(780px, calc(100vh - 150px));
+    min-height: 520px;
+    margin: auto;
+    background: rgba(15, 26, 46, .96);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 80px #00000050;
+}
+
+/* CHAT HEADER */
+
+.chat-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #14213a;
+}
+
+.bot-info {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.bot-avatar {
+    height: 44px;
+    width: 44px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #216ee5, #40bde7);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.bot-info h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16px;
+}
+
+.bot-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.back-button {
+    background: transparent;
+    color: #9eb3d1;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 14px;
+    transition: .2s;
+}
+
+.back-button:hover {
+    color: white;
+    background: #233b5e;
+}
+
+/* MESSAGES */
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    scroll-behavior: smooth;
+}
+
+.messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.messages::-webkit-scrollbar-thumb {
+    background: #31527b;
+    border-radius: 10px;
+}
+
+.message {
+    display: flex;
+    gap: 10px;
+    max-width: 90%;
+    animation: fadeUp .25s ease;
+}
+
+.message.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message-avatar {
+    flex-shrink: 0;
+    width: 33px;
+    height: 33px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #1c3c68;
+    font-size: 15px;
+}
+
+.user .message-avatar {
+    background: #1768c8;
+}
+
+.bubble {
+    padding: 15px 18px;
+    border-radius: 4px 15px 15px 15px;
+    background: #1a2b46;
+    color: #e2edfc;
+    font-size: 14px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.user .bubble {
+    background: linear-gradient(135deg, #1a63c6, #2352a0);
+    border-radius: 15px 4px 15px 15px;
+    color: white;
+}
+
+.message-time {
+    font-size: 10px;
+    color: #7890b1;
+    margin-top: 7px;
+}
+
+/* MARKDOWN FORMATTING */
+
+.bubble p {
+    margin: 0 0 12px;
+}
+
+.bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.bubble strong,
+.bubble b {
+    color: #72c6ff;
+    font-weight: 700;
+}
+
+.bubble em {
+    color: #b7d9ff;
+}
+
+.bubble h1,
+.bubble h2,
+.bubble h3,
+.bubble h4 {
+    font-family: 'Space Grotesk', sans-serif;
+    color: #75ceff;
+    margin: 16px 0 9px;
+    line-height: 1.4;
+}
+
+.bubble h1 { font-size: 20px; }
+.bubble h2 { font-size: 18px; }
+.bubble h3 { font-size: 16px; }
+.bubble h4 { font-size: 15px; }
+
+.bubble ul,
+.bubble ol {
+    padding-left: 23px;
+    margin: 9px 0 13px;
+}
+
+.bubble li {
+    margin: 7px 0;
+    padding-left: 3px;
+}
+
+.bubble li::marker {
+    color: #5abaff;
+}
+
+.bubble blockquote {
+    border-left: 3px solid #3e9df5;
+    padding: 9px 14px;
+    margin: 12px 0;
+    background: #142943;
+    border-radius: 0 7px 7px 0;
+    color: #b8d5f3;
+}
+
+.bubble hr {
+    border: none;
+    border-top: 1px solid #385271;
+    margin: 16px 0;
+}
+
+.bubble a {
+    color: #65c7ff;
+    text-decoration: none;
+}
+
+.bubble a:hover {
+    text-decoration: underline;
+}
+
+.bubble code {
+    background: #081426;
+    color: #70d5ff;
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.bubble pre {
+    background: #081426;
+    padding: 14px;
+    border: 1px solid #253d5c;
+    border-radius: 9px;
+    overflow-x: auto;
+    margin: 12px 0;
+    max-width: 100%;
+}
+
+.bubble pre code {
+    padding: 0;
+    color: #9dd9ff;
+    background: transparent;
+    white-space: pre;
+    font-size: 12px;
+}
+
+.bubble table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 12px;
+    min-width: 400px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 12px 0;
+    border-radius: 9px;
+    border: 1px solid #355477;
+}
+
+.bubble table {
+    margin: 0;
+}
+
+.bubble th {
+    background: #1c477b;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.bubble td,
+.bubble th {
+    border: 1px solid #355477;
+    padding: 11px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.bubble tr:nth-child(even) {
+    background: #172943;
+}
+
+.bubble tr:nth-child(odd) {
+    background: #112139;
+}
+
+/* SUGGESTIONS */
+
+.suggestions {
+    padding: 0 25px 15px;
+    display: flex;
+    gap: 9px;
+    overflow-x: auto;
+}
+
+.suggestion {
+    white-space: nowrap;
+    background: #182d4b;
+    border: 1px solid #345780;
+    color: #a9d8ff;
+    border-radius: 25px;
+    padding: 9px 14px;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.suggestion:hover {
+    background: #22518b;
+    color: white;
+}
+
+/* INPUT */
+
+.input-area {
+    padding: 17px 22px 20px;
+    border-top: 1px solid var(--border);
+    background: #111e34;
+}
+
+.input-box {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 10px 12px 10px 17px;
+    border: 1px solid #304c70;
+    border-radius: 13px;
+    background: #0c1629;
+    transition: .2s;
+}
+
+.input-box:focus-within {
+    border-color: #348ff0;
+    box-shadow: 0 0 0 3px #348ff01a;
+}
+
+textarea {
+    flex: 1;
+    resize: none;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    min-height: 30px;
+    max-height: 110px;
+    padding-top: 5px;
+    font-size: 14px;
+}
+
+textarea::placeholder {
+    color: #7186a5;
+}
+
+.send-button {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2477ed, #32b4eb);
+    color: white;
+    font-size: 19px;
+    transition: .2s;
+}
+
+.send-button:hover {
+    transform: scale(1.06);
+}
+
+.send-button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.input-note {
+    text-align: center;
+    font-size: 10px;
+    color: #617998;
+    margin-top: 11px;
+}
+
+/* TYPING ANIMATION */
+
+.typing {
+    display: flex;
+    gap: 5px;
+    padding: 8px 2px;
+}
+
+.typing span {
+    width: 7px;
+    height: 7px;
+    background: #5cbcff;
+    border-radius: 50%;
+    animation: bounce .7s infinite alternate;
+}
+
+.typing span:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.typing span:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes bounce {
+    to {
+        transform: translateY(-6px);
+        opacity: .4;
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .navbar {
+        padding: 0 18px;
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .features {
+        gap: 17px;
+    }
+
+    #chatPage {
+        padding: 12px 7px;
+    }
+
+    .chat-container {
+        height: calc(100vh - 90px);
+        min-height: 450px;
+    }
+
+    .chat-header {
+        padding: 15px;
+    }
+
+    .messages {
+        padding: 16px 12px;
+    }
+
+    .suggestions {
+        padding-left: 12px;
+    }
+
+    .input-area {
+        padding: 12px;
+    }
+
+    .message {
+        max-width: 96%;
+    }
+
+    .bubble {
+        font-size: 13px;
+    }
+
+    .bubble table {
+        font-size: 11px;
+    }
+
+    .back-button {
+        font-size: 11px;
+        padding: 8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+<div class="glow-two"></div>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <div class="logo-icon">✧</div>
+        HireMe<span>AI</span>
+    </div>
+
+    <div class="nav-right">
+        <span class="status-dot"></span>
+        AI Assistant
+    </div>
+
+</nav>
+
+
+<!-- LANDING PAGE -->
+
+<section id="landing">
+
+    <div class="hero">
+
+        <div class="tag">
+            ✦ &nbsp; YOUR PERSONAL AI CAREER TWIN
+        </div>
+
+        <h1>
+            Meet your <span class="gradient-text">AI-powered</span><br>
+            career twin.
+        </h1>
+
+        <p class="hero-description">
+            What if your resume could talk?
+
+            Meet an intelligent assistant that knows your skills,
+            experience and projects, and is ready to answer
+            every question about your professional journey.
+        </p>
+
+        <button class="start-button" onclick="openChat()">
+            <span>Start a conversation</span>
+            <span class="arrow">→</span>
+        </button>
+
+        <div class="features">
+
+            <div class="feature">
+                <span>✦</span> Resume-aware AI
+            </div>
+
+            <div class="feature">
+                <span>✦</span> Instant responses
+            </div>
+
+            <div class="feature">
+                <span>✦</span> Powered by Groq
+            </div>
+
+        </div>
+
+        <p class="hero-footer">
+            BUILT FOR SMARTER RECRUITMENT
+            &nbsp; · &nbsp;
+            POWERED BY AI
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CHATBOT -->
+
+<section id="chatPage">
+
+    <div class="chat-container">
+
+        <div class="chat-header">
+
+            <div class="bot-info">
+
+                <div class="bot-avatar">✧</div>
+
+                <div>
+                    <h3>Kavya's AI Assistant</h3>
+                    <p>Online · Ready to answer your questions</p>
+                </div>
+
+            </div>
+
+            <button class="back-button" onclick="goHome()">
+                ← Home
+            </button>
+
+        </div>
+
+
+        <div class="messages" id="messages">
+
+            <div class="message bot">
+
+                <div class="message-avatar">✧</div>
+
+                <div>
+
+                    <div class="bubble">
+                        <p>Hey there! 👋</p>
+
+                        <p>
+                            I'm Kavya's AI career assistant.
+                        </p>
+
+                        <p>
+                            I've got information about his resume,
+                            skills, projects, education and
+                            professional experience.
+                        </p>
+
+                        <p>
+                            What would you like to know about him?
+                        </p>
+                    </div>
+
+                    <div class="message-time">Just now</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUGGESTED QUESTIONS -->
+
+        <div class="suggestions">
+
+            <button class="suggestion"
+                onclick="useSuggestion('Tell me about your technical skills.')">
+                Technical skills
+            </button>
+
+            <button class="suggestion"
+                onclick="useSuggestion('Tell me about your work experience.')">
+                Work experience
+            </button>
+
+            <button class="suggestion"
+                onclick="useSuggestion('What projects have you worked on?')">
+                Projects
+            </button>
+
+            <button class="suggestion"
+                onclick="useSuggestion('Tell me about your education.')">
+                Education
+            </button>
+
+        </div>
+
+
+        <!-- MESSAGE INPUT -->
+
+        <div class="input-area">
+
+            <div class="input-box">
+
+                <textarea
+                    id="userInput"
+                    placeholder="Ask something about Kavya..."
+                    rows="1"
+                    onkeydown="handleKey(event)"
+                    oninput="resizeInput(this)"
+                ></textarea>
+
+                <button
+                    class="send-button"
+                    id="sendBtn"
+                    onclick="sendMessage()"
+                    title="Send message"
+                >
+                    ↑
+                </button>
+
+            </div>
+
+            <p class="input-note">
+                HireMeAI can make mistakes.
+                Verify important information.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+// ===================================
+// CONFIGURATION
+// ===================================
+
+const API_URL = "http://127.0.0.1:8000/chat";
+
+const landing = document.getElementById("landing");
+const chatPage = document.getElementById("chatPage");
+const messages = document.getElementById("messages");
+const userInput = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
+
+let isWaiting = false;
+
+
+// ===================================
+// MARKDOWN CONFIGURATION
+// ===================================
+
+marked.setOptions({
+    breaks: true,
+    gfm: true
+});
+
+
+// ===================================
+// NAVIGATION
+// ===================================
+
+function openChat() {
+
+    landing.style.display = "none";
+    chatPage.style.display = "block";
+
+    userInput.focus();
+
+}
+
+function goHome() {
+
+    chatPage.style.display = "none";
+    landing.style.display = "flex";
+
+}
+
+
+// ===================================
+// RENDER MARKDOWN SAFELY
+// ===================================
+
+function renderMarkdown(text) {
+
+    const html = marked.parse(text || "");
+
+    return DOMPurify.sanitize(html);
+
+}
+
+
+// ===================================
+// ADD MESSAGE
+// ===================================
+
+function addMessage(text, sender) {
+
+    const message = document.createElement("div");
+
+    message.className = `message ${sender}`;
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "message-avatar";
+
+    avatar.textContent =
+        sender === "user" ? "👤" : "✧";
+
+    const content = document.createElement("div");
+
+    content.style.minWidth = "0";
+
+    const bubble = document.createElement("div");
+
+    bubble.className = "bubble";
+
+    if (sender === "bot") {
+
+        // Convert Markdown to HTML and sanitize it
+        bubble.innerHTML = renderMarkdown(text);
+
+        // Make tables scrollable
+        bubble.querySelectorAll("table").forEach(table => {
+
+            const wrapper = document.createElement("div");
+
+            wrapper.className = "table-wrapper";
+
+            table.parentNode.insertBefore(wrapper, table);
+
+            wrapper.appendChild(table);
+
+        });
+
+        // Open external links safely in new tabs
+        bubble.querySelectorAll("a").forEach(link => {
+
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+        });
+
+    } else {
+
+        // User input remains plain text
+        bubble.textContent = text;
+
+    }
+
+    const time = document.createElement("div");
+
+    time.className = "message-time";
+
+    time.textContent = new Date().toLocaleTimeString([], {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    content.appendChild(bubble);
+    content.appendChild(time);
+
+    message.appendChild(avatar);
+    message.appendChild(content);
+
+    messages.appendChild(message);
+
+    messages.scrollTop = messages.scrollHeight;
+
+    return message;
+
+}
+
+
+// ===================================
+// TYPING ANIMATION
+// ===================================
+
+function showTyping() {
+
+    const message = document.createElement("div");
+
+    message.className = "message bot";
+    message.id = "typingIndicator";
+
+    const avatar = document.createElement("div");
+
+    avatar.className = "message-avatar";
+    avatar.textContent = "✧";
+
+    const typing = document.createElement("div");
+
+    typing.className = "bubble";
+
+    typing.innerHTML = `
+        <div class="typing">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    `;
+
+    message.appendChild(avatar);
+    message.appendChild(typing);
+
+    messages.appendChild(message);
+
+    messages.scrollTop = messages.scrollHeight;
+
+}
+
+
+function removeTyping() {
+
+    const indicator =
+        document.getElementById("typingIndicator");
+
+    if (indicator) {
+        indicator.remove();
+    }
+
+}
+
+
+// ===================================
+// SEND MESSAGE TO FASTAPI
+// ===================================
+
+async function sendMessage() {
+
+    const question = userInput.value.trim();
+
+    if (!question || isWaiting) return;
+
+    isWaiting = true;
+
+    addMessage(question, "user");
+
+    userInput.value = "";
+
+    userInput.style.height = "30px";
+
+    sendBtn.disabled = true;
+
+    showTyping();
+
+    try {
+
+        const response = await fetch(API_URL, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                que: question
+            })
+
+        });
+
+        if (!response.ok) {
+
+            const errorText = await response.text();
+
+            throw new Error(
+                `Server error ${response.status}: ${errorText}`
+            );
+
+        }
+
+        const data = await response.json();
+
+        removeTyping();
+
+        addMessage(
+            data.answer ||
+            "I couldn't generate an answer. Please try again.",
+            "bot"
+        );
+
+    }
+
+    catch (error) {
+
+        removeTyping();
+
+        console.error("Chat error:", error);
+
+        addMessage(
+            "Sorry! I couldn't connect to the AI server.\n\n" +
+            "Please check whether FastAPI is running on port 8000.\n\n" +
+            "Error: " + error.message,
+            "bot"
+        );
+
+    }
+
+    finally {
+
+        isWaiting = false;
+
+        sendBtn.disabled = false;
+
+        userInput.focus();
+
+    }
+
+}
+
+
+// ===================================
+// ENTER TO SEND
+// ===================================
+
+function handleKey(event) {
+
+    if (
+        event.key === "Enter" &&
+        !event.shiftKey &&
+        !event.isComposing
+    ) {
+
+        event.preventDefault();
+
+        sendMessage();
+
+    }
+
+}
+
+
+// ===================================
+// AUTO RESIZE TEXTAREA
+// ===================================
+
+function resizeInput(element) {
+
+    element.style.height = "30px";
+
+    element.style.height =
+        Math.min(element.scrollHeight, 110) + "px";
+
+}
+
+
+// ===================================
+// SUGGESTED QUESTIONS
+// ===================================
+
+function useSuggestion(question) {
+
+    if (isWaiting) return;
+
+    userInput.value = question;
+
+    sendMessage();
+
+}
+
+</script>
+
+</body>
+</html>
