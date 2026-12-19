@@ -1,5 +1,7 @@
+
 import os
 import json
+import base64
 from fastapi import FastAPI
 from pathlib import Path
 from dotenv import load_dotenv
@@ -20,14 +22,15 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://127.0.0.1:5500",
-        "http://localhost:5500"
+        "http://localhost:5500",
+        "https://hireme-ai-frontend-nu.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-#Parse Resume
+# Parse Resume
 
 class Experience(BaseModel):
     company: str | None = None
@@ -50,7 +53,8 @@ class Resume(BaseModel):
 resume_schema = Resume.model_json_schema()
 
 class ChatRequest(BaseModel):
-    que : str
+    que: str
+
 
 def askCandidate(que: str, resume: Resume):
 
@@ -84,13 +88,13 @@ say
         messages=[
 
             {
-                "role":"system",
-                "content":system_prompt
+                "role": "system",
+                "content": system_prompt
             },
 
             {
-                "role":"user",
-                "content":que
+                "role": "user",
+                "content": que
             }
 
         ]
@@ -98,8 +102,6 @@ say
     )
 
     return response.choices[0].message.content
-
-
 
 
 def parse_resume(resume_text):
@@ -146,41 +148,65 @@ def parse_resume(resume_text):
         "role": "user",
         "content": user_prompt
     }
-    messages = [message_system,message_user]
+    messages = [message_system, message_user]
     response_format = {
-        "type" : "json_object"
+        "type": "json_object"
     }
-    response = client.chat.completions.create(model = MODEL,messages=messages, response_format=response_format,)
+    response = client.chat.completions.create(
+        model=MODEL,
+        messages=messages,
+        response_format=response_format,
+    )
     raw_data = response.choices[0].message.content
     data = json.loads(raw_data)
     resume = Resume(**data)
     return resume
 
 
-#pdf_ko_extract
+# PDF loading for local and Render deployment
+
+def get_resume_pdf_path():
+    secret_file = Path("/etc/secrets/resume_base64.txt")
+
+    if secret_file.exists():
+        encoded_data = secret_file.read_text().strip()
+
+        pdf_path = Path("/tmp/Kavya_Halani_1.pdf")
+        pdf_path.write_bytes(base64.b64decode(encoded_data))
+
+        return pdf_path
+
+    return Path(__file__).resolve().parent / "Kavya_Halani_1.pdf"
+
+
+# pdf_ko_extract
+
 def read_pdf(file_path: Path):
     reader = PdfReader(file_path)
-    text =""
+    text = ""
     for page in reader.pages:
         page_text = page.extract_text()
         if page_text:
             text = text + page_text + "\n"
     return text
 
+
 @app.get("/")
 def home():
     #resume_text = read_pdf(Path("Kavya_Halani_1.pdf"))
     #resume = parse_resume(resume_text)
     #print(resume.model_dump_json(indent=2))
-    return{
+    return {
         "Message": "Ye toh home page hai"
     }
 
+
 @app.post("/chat")
 def chat(request: ChatRequest):
-    resume_text = read_pdf(Path("Kavya_Halani_1.pdf"))
+    resume_path = get_resume_pdf_path()
+    resume_text = read_pdf(resume_path)
     resume = parse_resume(resume_text)
     answer = askCandidate(request.que, resume)
-    return{
+    return {
         "answer": answer
     }
